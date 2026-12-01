@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OT Werkstattstraße</title>
+  <meta name="description" content="OT Werkstattstraße – Jugendzentrum in Köln-Nippes. Wochenplan, Haus, Galerie und Kontakt.">
+  <meta name="theme-color" content="#1d2fa0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="OT">
+  <!-- Vorschau beim Teilen (WhatsApp, Instagram, Signal …). og:url und og:image brauchen die echte Domain:
+       „https://DOMAIN“ ersetzen, sobald feststeht, wo die Seite liegt. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OT Werkstattstraße">
+  <meta property="og:title" content="OT Werkstattstraße – Jugendzentrum in Köln-Nippes">
+  <meta property="og:description" content="Wochenplan, Haus, Galerie und Kontakt der OT Werkstattstraße in Köln-Nippes. Komm vorbei!">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:url" content="https://DOMAIN/">
+  <meta property="og:image" content="https://DOMAIN/assets/images/og-image.jpg">
+  <meta property="og:image:alt" content="Jugendliche in der OT Werkstattstraße">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css?v=9">
+  <script src="js/main.js?v=9" defer></script>
+</head>
+<body>
+
+<!-- App-Leiste oben -->
+<header class="app-bar">
+  <a class="brand-logo" href="index.html#home" aria-label="OT Werkstattstraße – Start"><img src="assets/images/ot-logo.jpg" alt=""></a>
+  <nav class="app-nav" aria-label="Main navigation">
+    <a href="#home" data-i18n="nav.home">Start</a>
+    <a href="#plan" data-i18n="nav.plan">Wochenplan</a>
+    <a href="#house" data-i18n="nav.house">Unser Haus</a>
+    <a href="#gallery" data-i18n="nav.gallery">Galerie</a>
+    <a href="#about" data-i18n="nav.about">Über uns</a>
+    <a href="#sponsors" data-i18n="nav.thanks">Sponsoren</a>
+  </nav>
+  <label class="language-picker"><span class="visually-hidden">Language</span>
+    <select data-language aria-label="Language"><option value="en">EN</option><option value="de">DE</option></select>
+  </label>
+</header>
+
+<main class="app">
+
+  <!-- 1 · Start -->
+  <section class="bento" id="home" aria-label="Welcome">
+    <div class="box box-photo hero-box photo-panel span-8">
+      <div class="hero-slides" data-hero-slides>
+        <img class="hero-slide is-active" src="assets/images/home-01.webp" alt="Jugendliche in der OT Werkstattstraße" data-alt-en="Young people at the OT Werkstattstraße">
+        <img class="hero-slide hero-slide-house" src="assets/images/fotos/dsc05352.webp" alt="Das Haus der OT Werkstattstraße von außen mit dem Schriftzug „you got my Back“" data-alt-en="The OT Werkstattstraße building from outside with the mural “you got my Back”" loading="lazy">
+        <img class="hero-slide" src="assets/images/events-01.webp" alt="Menschen bei einer Veranstaltung der OT" data-alt-en="People at an OT event" loading="lazy">
+        <img class="hero-slide" src="assets/images/together-01.webp" alt="Jugendliche verbringen Zeit zusammen in der OT" data-alt-en="Young people spending time together at the OT" loading="lazy">
+        <img class="hero-slide" src="assets/images/events-02.webp" alt="Tanzen in der OT" data-alt-en="Dancing at the OT" loading="lazy">
+        <img class="hero-slide" src="assets/images/trips-01.webp" alt="Jugendliche auf einem Ausflug der OT" data-alt-en="Young people on an OT trip" loading="lazy">
+        <img class="hero-slide" src="assets/images/creativity-01.webp" alt="Kreativ-Angebot in der OT" data-alt-en="Creative activity at the OT" loading="lazy">
+      </div>
+      <div class="hero-dots" data-hero-dots aria-label="Choose photo"></div>
+      <div class="hero-copy"><span class="eyebrow">OT Werkstattstraße · Köln-Nippes</span><h1 data-i18n="home.welcome">Willkommen</h1></div>
+    </div>
+    <div class="box box-pink today-box span-4" aria-live="polite">
+      <div class="box-head"><svg class="icon box-icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-sonne"></use></svg><span class="eyebrow" data-i18n="today.label">Heute in der OT</span></div>
+      <p class="today-status" data-today-status>—</p>
+      <ul class="today-list" data-today-list></ul>
+      <div class="today-events" data-events>
+        <div class="events-head">
+          <span class="eyebrow" data-i18n="events.label">Aktuelle Events</span>
+          <div class="event-nav" data-event-nav hidden>
+            <button type="button" class="event-arrow" data-event-prev aria-label="Previous event">‹</button>
+            <div class="event-dots" data-event-dots></div>
+            <button type="button" class="event-arrow" data-event-next aria-label="Next event">›</button>
+          </div>
+        </div>
+        <ul class="event-list" data-event-list aria-roledescription="carousel" aria-label="Events"></ul>
+      </div>
+      <a class="pill-button" href="#plan" data-i18n="today.toPlan">Zum Wochenplan ↓</a>
+    </div>
+  </section>
+
+  <!-- 2 · Wochenplan -->
+  <section class="section" id="plan" aria-labelledby="plan-heading">
+    <div class="section-head"><span class="eyebrow">OT Werkstattstraße</span><h2 id="plan-heading" data-i18n="nav.plan">Wochenplan</h2></div>
+    <!-- Interaktiver Wochenplan: Inhalte stehen in js/main.js unter PLAN -->
+    <div class="box box-outline plan" data-plan>
+      <div class="plan-head">
+        <div class="plan-head-title"><svg class="icon plan-icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-kalender"></use></svg><div>
+          <span class="plan-status" data-plan-status></span>
+          <h3 class="plan-day-name" data-plan-dayname>—</h3>
+        </div></div>
+        <div class="plan-arrows">
+          <button type="button" class="plan-arrow" data-plan-prev aria-label="Previous day">‹</button>
+          <button type="button" class="plan-arrow" data-plan-next aria-label="Next day">›</button>
+        </div>
+      </div>
+      <div class="plan-days" role="tablist" aria-label="Day" data-plan-days></div>
+      <div class="plan-cards" role="tabpanel" aria-live="polite" data-plan-cards></div>
+    </div>
+    <p class="fine-print" data-i18n="schedule.note">Zeiten und Angebote können sich ändern. Bitte frag bei der OT nach den aktuellen Terminen.</p>
+  </section>
+
+  <!-- 3 · Unser Haus -->
+  <section class="section" id="house" aria-labelledby="house-heading">
+    <div class="section-head"><span class="eyebrow">OT Werkstattstraße</span><h2 id="house-heading" data-i18n="nav.house">Unser Haus</h2><p data-i18n="house.intro">Entdecke die verschiedenen Räume unseres Hauses.</p></div>
+    <div class="bento">
+      <div class="box box-outline house-box span-6" role="group" aria-label="House rooms">
+        <div class="house-illustration">
+          <!-- OT-Haus mit 4 Etagen (UG, EG, 1. OG, 2. OG): Etagen sind klickbar und passen zu den Raum-Knöpfen.
+               Die Zeichnung ist höher statt schmaler geworden – so bleiben die Linien gleich dünn (stroke-width im CSS). -->
+          <svg class="house-svg" viewBox="0 0 64 70" aria-hidden="true">
+            <rect class="floor" data-floor="second" x="13.6" y="18.4" width="37" height="11.8" rx="1"/>
+            <path class="floor" data-floor="second" d="M13.6 18.6 32.2 6.6l18.6 12z"/>
+            <rect class="floor" data-floor="first" x="13.6" y="31" width="37" height="11.8" rx="1"/>
+            <rect class="floor" data-floor="ground" x="13.6" y="43.6" width="37" height="11.6" rx="1"/>
+            <rect class="floor" data-floor="basement" x="13.6" y="56" width="37" height="11.2" rx="1"/>
+            <g class="house-lines">
+              <path d="M8.6 21.4 32.2 5.6l23.4 15.8"/>
+              <path d="M13.4 17.6c-.3 16.6-.4 33.4 0 50 12.4.6 24.8.6 37.4 0 .4-16.6.3-33.4 0-50"/>
+              <path d="M13.6 30.6c12.4-.5 24.8-.5 37.2 0"/>
+              <path d="M13.6 43.2c12.4.4 24.8.4 37.2 0"/>
+              <path d="M5.6 55.6c17.6-.7 35.2-.7 52.8 0"/>
+              <circle cx="32.2" cy="14.2" r="2.4"/>
+              <!-- 2. OG + 1. OG: je zwei Fenster -->
+              <path transform="translate(0 -1.1)" d="M19.2 22.4c2.2-.2 4.4-.2 6.6 0 .2 2 .2 4 0 6-2.2.2-4.4.2-6.6 0-.2-2-.2-4 0-6zM38.6 22.2c2.2-.2 4.4-.1 6.6.1.1 2 .1 4-.1 6-2.2.1-4.4.1-6.5-.1-.2-2-.2-4 0-6z"/>
+              <path transform="translate(0 11.5)" d="M19.2 22.4c2.2-.2 4.4-.2 6.6 0 .2 2 .2 4 0 6-2.2.2-4.4.2-6.6 0-.2-2-.2-4 0-6zM38.6 22.2c2.2-.1 4.4-.1 6.6 0 .1 2 .1 4-.1 6-2.2.2-4.4.2-6.5 0-.2-2-.2-4 0-6z"/>
+              <!-- EG: Tür + zwei Fenster -->
+              <path transform="translate(0 8.4)" d="M28 46.8v-7.2c0-1.8 1.8-3 4.1-3s4.1 1.2 4.1 3v7.2"/>
+              <path transform="translate(0 9.4)" d="M18.6 37c2.2-.2 4.4-.2 6.6 0 .2 1.8.2 3.8 0 5.6-2.2.2-4.4.2-6.6 0-.2-1.8-.2-3.8 0-5.6zM39 36.8c2.2-.2 4.4-.1 6.6.1.1 1.8.1 3.8-.1 5.6-2.2.1-4.4.1-6.5-.1-.2-1.8-.2-3.8 0-5.6z"/>
+              <!-- UG: Kellerfenster -->
+              <path transform="translate(0 8.4)" d="M18.4 51.4c2.8-.2 5.6-.2 8.4 0M18.4 55c2.8.2 5.6.2 8.4 0M37.4 51.4c2.8-.2 5.6-.2 8.4 0M37.4 55c2.8.2 5.6.2 8.4 0"/>
+            </g>
+          </svg>
+        </div>
+        <div class="room-buttons">
+          <button class="room-tile" type="button" data-room="second" aria-pressed="false"><span data-i18n="house.upstairs">2. Obergeschoss</span></button>
+          <button class="room-tile" type="button" data-room="first" aria-pressed="false"><span data-i18n="house.first">1. Obergeschoss</span></button>
+          <button class="room-tile selected" type="button" data-room="ground" aria-pressed="true"><span data-i18n="house.ground">Erdgeschoss</span></button>
+          <button class="room-tile" type="button" data-room="basement" aria-pressed="false"><span data-i18n="house.basement">Untergeschoss</span></button>
+        </div>
+      </div>
+      <article class="box box-pink room-info span-6" data-room-panel aria-live="polite">
+        <!-- Raumfotos: werden aus js/main.js (const rooms) eingesetzt -->
+        <div class="room-image-wrap room-carousel">
+          <div class="carousel-track" data-room-track><img src="assets/images/fotos/dsc05389.webp" alt="Der offene Bereich mit Theke, Tischen und Pflanzen" data-alt-en="The open area with counter, tables and plants" width="1600" height="1067"></div>
+          <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous photo">‹</button>
+          <button class="carousel-arrow carousel-next" type="button" aria-label="Next photo">›</button>
+          <div class="carousel-dots" aria-label="Choose photo" data-room-dots></div>
+        </div>
+        <div class="room-copy"><span class="eyebrow" data-i18n="house.roomLabel">Ein genauerer Blick</span><h3 data-room-title data-i18n="house.groundTitle">Erdgeschoss — Bar & Aufenthaltsraum</h3><p data-room-text data-i18n="house.groundText">Ein Ort, um zusammenzukommen, Tischfußball zu spielen, zu basteln und Zeit mit Freunden zu verbringen.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4 · Galerie -->
+  <section class="section" id="gallery" aria-labelledby="gallery-heading">
+    <div class="section-head"><span class="eyebrow" data-i18n="gallery.intro">Veranstaltungen, Workshops und Ausflüge mit der OT.</span><h2 id="gallery-heading" data-i18n="gallery.title">Aktuelle<br>Einblicke</h2></div>
+    <div class="bento gallery-bento">
+      <figure class="box gallery-photo span-4"><img src="assets/images/events-01.webp" alt="Menschen bei einer Veranstaltung der OT" data-alt-en="People at an OT event"><figcaption data-i18n="gallery.photo1">Veranstaltungen</figcaption></figure>
+      <figure class="box gallery-photo span-4"><img src="assets/images/events-02.webp" alt="Tanzen in der OT" data-alt-en="Dancing at the OT"><figcaption data-i18n="gallery.photo2">Workshops</figcaption></figure>
+      <figure class="box gallery-photo gallery-carousel span-4 tall" aria-label="Trip photos">
+        <div class="carousel-track">
+          <img src="assets/images/trips-01.webp" alt="Jugendliche auf einem Ausflug der OT" data-alt-en="Young people on an OT trip">
+          <img src="assets/images/trips-02.webp" alt="Jugendliche beim Skaten auf einem Ausflug" data-alt-en="Young people skating on a trip">
+          <img src="assets/images/trips-03.webp" alt="Jugendliche unterwegs auf einem Ausflug" data-alt-en="Young people walking together on a trip">
+        </div>
+        <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous photo">‹</button>
+        <button class="carousel-arrow carousel-next" type="button" aria-label="Next photo">›</button>
+        <div class="carousel-dots" aria-label="Choose photo"><button type="button" aria-label="Photo 1" aria-current="true"></button><button type="button" aria-label="Photo 2"></button><button type="button" aria-label="Photo 3"></button></div>
+        <figcaption data-i18n="gallery.photo3">Ausflüge</figcaption>
+      </figure>
+      <figure class="box gallery-photo gallery-carousel span-4" aria-label="Community photos">
+        <div class="carousel-track">
+          <img src="assets/images/community-01.webp" alt="Gemeinsamer Moment in der OT" data-alt-en="People sharing a moment at the OT">
+          <img src="assets/images/together-01.webp" alt="Jugendliche verbringen Zeit zusammen in der OT" data-alt-en="Young people spending time together at the OT">
+          <img src="assets/images/fotos/dsc05497.webp" alt="Plakat „Was wünschst du dir für die OT?“ mit vielen handgeschriebenen Wünschen" data-alt-en="Poster “What do you wish for the OT?” full of handwritten wishes" loading="lazy">
+        </div>
+        <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous photo">‹</button>
+        <button class="carousel-arrow carousel-next" type="button" aria-label="Next photo">›</button>
+        <div class="carousel-dots" aria-label="Choose photo"><button type="button" aria-label="Photo 1" aria-current="true"></button><button type="button" aria-label="Photo 2"></button><button type="button" aria-label="Photo 3"></button></div>
+        <figcaption data-i18n="gallery.photo4">Gemeinschaft</figcaption>
+      </figure>
+      <figure class="box gallery-photo gallery-carousel span-4" aria-label="Creativity photos">
+        <div class="carousel-track">
+          <img src="assets/images/creativity-01.webp" alt="Kreativ-Angebot in der OT" data-alt-en="Creative activity at the OT">
+          <img src="assets/images/creativity-02.webp" alt="Kreativ-Angebot in der OT" data-alt-en="Creative activity at the OT">
+          <img src="assets/images/creativity-03.webp" alt="Kreativ-Angebot in der OT" data-alt-en="Creative activity at the OT">
+        </div>
+        <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous photo">‹</button>
+        <button class="carousel-arrow carousel-next" type="button" aria-label="Next photo">›</button>
+        <div class="carousel-dots" aria-label="Choose photo"><button type="button" aria-label="Photo 1" aria-current="true"></button><button type="button" aria-label="Photo 2"></button><button type="button" aria-label="Photo 3"></button></div>
+        <figcaption data-i18n="gallery.photo5">Kreativität</figcaption>
+      </figure>
+      <figure class="box gallery-photo gallery-carousel span-4" aria-label="Workshop photos">
+        <div class="carousel-track">
+          <img src="assets/images/fotos/dsc05462.webp" alt="Schraubzwingen hängen von der Decke der Holzwerkstatt" data-alt-en="Clamps hanging from the woodshop ceiling" loading="lazy">
+          <img src="assets/images/fotos/dsc05455.webp" alt="Werkbank mit Holzleisten in der Holzwerkstatt" data-alt-en="Workbench with wooden slats in the woodshop" loading="lazy">
+          <img src="assets/images/fotos/dsc05467.webp" alt="Regal mit Holzresten und Kisten" data-alt-en="Shelf with offcuts and boxes" loading="lazy">
+          <img src="assets/images/fotos/dsc05469.webp" alt="Materiallager mit Regalen voller Kisten" data-alt-en="Storage room with shelves full of boxes" loading="lazy">
+        </div>
+        <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous photo">‹</button>
+        <button class="carousel-arrow carousel-next" type="button" aria-label="Next photo">›</button>
+        <div class="carousel-dots" aria-label="Choose photo"><button type="button" aria-label="Photo 1" aria-current="true"></button><button type="button" aria-label="Photo 2"></button><button type="button" aria-label="Photo 3"></button><button type="button" aria-label="Photo 4"></button></div>
+        <figcaption data-i18n="gallery.workshop">Holzwerkstatt</figcaption>
+      </figure>
+      <figure class="box gallery-photo gallery-carousel span-4" aria-label="Recording studio photos">
+        <div class="carousel-track">
+          <img src="assets/images/fotos/dsc05487.webp" alt="E-Bass und E-Gitarre an der Wand im Tonstudio" data-alt-en="Bass and electric guitar on the studio wall" loading="lazy">
+          <img src="assets/images/fotos/dsc05489.webp" alt="Keyboard im Tonstudio" data-alt-en="Keyboard in the recording studio" loading="lazy">
+          <img src="assets/images/fotos/dsc05483.webp" alt="Keyboard und Gitarren vor der schallgedämmten Wand" data-alt-en="Keyboard and guitars in front of the soundproofed wall" loading="lazy">
+        </div>
+        <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous photo">‹</button>
+        <button class="carousel-arrow carousel-next" type="button" aria-label="Next photo">›</button>
+        <div class="carousel-dots" aria-label="Choose photo"><button type="button" aria-label="Photo 1" aria-current="true"></button><button type="button" aria-label="Photo 2"></button><button type="button" aria-label="Photo 3"></button></div>
+        <figcaption data-i18n="gallery.studio">Tonstudio</figcaption>
+      </figure>
+      <figure class="box gallery-photo gallery-carousel span-4" aria-label="Street art photos">
+        <div class="carousel-track">
+          <img src="assets/images/fotos/dsc05366.webp" alt="Wandbild mit OT-Wolke, Gitarre und Fahrrad am Eingang" data-alt-en="Mural with an OT cloud, guitar and bike at the entrance" loading="lazy">
+          <img src="assets/images/fotos/dsc05394.webp" alt="Wandbild mit dem Schriftzug „Nippes“ und Blumen" data-alt-en="Mural with the word “Nippes” and flowers" loading="lazy">
+          <img src="assets/images/fotos/dsc05381.webp" alt="Schaufenster „Offene Tür“ mit Graffiti „Kinder- &amp; Jugendzentrum“" data-alt-en="“Offene Tür” shop window with “Kinder- &amp; Jugendzentrum” graffiti" loading="lazy">
+          <img src="assets/images/fotos/dsc05374.webp" alt="Schriftzug „Offene Tür – Kinder- &amp; Jugendzentrum“ auf dem Fenster" data-alt-en="“Offene Tür – Kinder- &amp; Jugendzentrum” lettering on the window" loading="lazy">
+        </div>
+        <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous photo">‹</button>
+        <button class="carousel-arrow carousel-next" type="button" aria-label="Next photo">›</button>
+        <div class="carousel-dots" aria-label="Choose photo"><button type="button" aria-label="Photo 1" aria-current="true"></button><button type="button" aria-label="Photo 2"></button><button type="button" aria-label="Photo 3"></button><button type="button" aria-label="Photo 4"></button></div>
+        <figcaption data-i18n="gallery.streetart">Street Art</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5 · Über uns (mit Unterpunkten: Geschichte, Fragen, Kontakt) -->
+  <div class="section about-group" id="about">
+    <div class="section-head"><span class="eyebrow">OT Werkstattstraße</span><h2 id="about-heading" data-i18n="nav.about">Über uns</h2></div>
+    <div class="box about-shell" data-about>
+    <div class="about-bar">
+    <svg class="icon about-icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-highfive"></use></svg>
+    <nav class="about-tabs" role="tablist" aria-label="About us">
+      <a role="tab" href="#about-story" data-i18n="nav.story">Unsere Geschichte</a>
+      <a role="tab" href="#questions" data-i18n="nav.questions">Fragen?</a>
+      <a role="tab" href="#contact" data-i18n="nav.contact">Kontakt</a>
+      <a role="tab" href="#directions" data-i18n="nav.directions">Anreise</a>
+    </nav>
+    <div class="about-arrows"><button type="button" class="about-arrow" data-about-prev aria-label="Previous">‹</button><button type="button" class="about-arrow" data-about-next aria-label="Next">›</button></div>
+    </div>
+    <div class="about-track" data-about-track>
+
+    <!-- 6a · Unsere Geschichte -->
+    <section class="about-pane" role="tabpanel" id="about-story" aria-labelledby="about-heading">
+    <div class="bento">
+      <div class="box box-pink about-text span-7">
+        <svg class="icon box-icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-buch"></use></svg>
+        <p data-i18n="about.p1"><strong>Mehr als ein Ort – eine Gemeinschaft</strong><br>Seit über 50 Jahren ist die OT Werkstattstraße ein Ort, an dem junge Menschen sich treffen, vernetzen und gemeinsam wachsen. Über die Jahrzehnte haben verschiedene Generationen und Kulturen das Haus geprägt – allen voran die Kölner Hip-Hop-Szene. Workshops, Dance-Battles und kreative Projekte bringen bis heute Menschen zusammen und halten den Spirit des Hauses lebendig.</p>
+        <p data-i18n="about.p2">Doch in der OT Werkstattstraße ging es schon immer um mehr als Musik und Tanz. Es geht um eine Gemeinschaft direkt vor der Haustür – einen Ort, an dem junge Menschen sie selbst sein, neue Leute kennenlernen und gemeinsam Erinnerungen schaffen können. Ob Ausflüge, Kochen, Basteln, etwas von Grund auf bauen, ein Workshop oder einfach Zeit miteinander: Alle können mitmachen und den Ort zu ihrem eigenen machen.</p>
+        <p data-i18n="about.p3">Im Kern von allem, was wir tun, steht eine einfache Motivation: Menschen zusammenbringen. Wir glauben, dass alle einen Ort verdienen, an dem sie sich angenommen, wertgeschätzt und willkommen fühlen – unabhängig von Herkunft, Nationalität, Kultur oder Sexualität. Vielfalt trennt uns nicht, sie macht unsere Gemeinschaft stärker.</p>
+        <p data-i18n="about.p4">Als Team aus engagierten Ehrenamtlichen stecken wir unsere Zeit, Energie und Leidenschaft in diesen Ort. Wir wollen einen Raum schaffen, in dem sich alle wohlfühlen, in dem Ideen wachsen und Freundschaften entstehen können und in dem junge Menschen die Freiheit haben, sich auszudrücken.</p>
+        <p data-i18n="about.p5">Denn die OT Werkstattstraße ist mehr als ein Jugendzentrum. Sie ist Treffpunkt, kreativer Raum und Gemeinschaft – mitten im Herzen von Nippes. Und alle sind eingeladen, dazuzugehören.</p>
+      </div>
+      <div class="box box-pink about-photo span-5">
+        <span class="about-circle" aria-hidden="true"></span>
+        <img src="assets/images/about-people.webp" alt="Zwei Menschen umarmen sich in der OT Werkstattstraße" data-alt-en="Two people hugging at the OT Werkstattstraße">
+        <span class="about-sticker" data-i18n="about.sticker">50+ Jahre<br>Community</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6b · Fragen -->
+  <section class="about-pane" role="tabpanel" id="questions" aria-labelledby="qa-heading">
+    <div class="bento">
+      <div class="box box-photo qa-box photo-panel span-5">
+        <img src="assets/images/qa-header.webp" alt="Jugendliche bei einem Tanzangebot der OT" data-alt-en="Young people at an OT dance activity">
+        <h2 id="qa-heading" data-i18n="qa.title">Fragen?</h2>
+      </div>
+      <div class="box box-outline qa-panel span-7">
+        <div class="qa-head">
+          <span class="qa-title"><svg class="icon qa-icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-frage"></use></svg>Q&amp;A <small data-qa-count></small></span>
+          <label class="qa-search"><span class="visually-hidden" data-i18n="qa.search">Fragen durchsuchen</span><input type="search" data-qa-search data-i18n-placeholder="Fragen durchsuchen" placeholder="Search questions"></label>
+        </div>
+        <ol class="qa-scroll" data-qa-list tabindex="0" aria-label="Questions and answers">
+          <li class="qa-item"><details open><summary class="qa-q"><span class="qa-badge" aria-hidden="true">Q</span><span data-i18n="qa.q1">Wie alt muss ich mindestens sein?</span></summary><p class="qa-a"><span class="qa-badge" aria-hidden="true">A</span><span data-i18n="qa.a1">Der Offene Bereich ist für Kinder und Jugendliche ab 8 Jahren.</span></p></details></li>
+          <li class="qa-item"><details><summary class="qa-q"><span class="qa-badge" aria-hidden="true">Q</span><span data-i18n="qa.q2">Muss ich christlich sein?</span></summary><p class="qa-a"><span class="qa-badge" aria-hidden="true">A</span><span data-i18n="qa.a2">Nein. Alle Angebote sind offen für alle – unabhängig von Kultur oder Religion.</span></p></details></li>
+          <li class="qa-item"><details><summary class="qa-q"><span class="qa-badge" aria-hidden="true">Q</span><span data-i18n="qa.q3">Wie kann ich bei einem Workshop mitmachen?</span></summary><p class="qa-a"><span class="qa-badge" aria-hidden="true">A</span><span data-i18n="qa.a3">Komm einfach während der Öffnungszeiten vorbei! Im Wochenplan siehst du, wann welcher Workshop stattfindet – oder frag das Team.</span></p></details></li>
+          <li class="qa-item"><details><summary class="qa-q"><span class="qa-badge" aria-hidden="true">Q</span><span data-i18n="qa.q4">Muss ich mich anmelden?</span></summary><p class="qa-a"><span class="qa-badge" aria-hidden="true">A</span><span data-i18n="qa.a4">Für den Offenen Bereich und die wöchentlichen Workshops musst du dich nicht anmelden. Für Ferienprogramme und Camps meldest du dich vorher an – die Links findest du auf unserem Instagram @nippesot.</span></p></details></li>
+          <li class="qa-item"><details><summary class="qa-q"><span class="qa-badge" aria-hidden="true">Q</span><span data-i18n="qa.q5">Kostet das etwas?</span></summary><p class="qa-a"><span class="qa-badge" aria-hidden="true">A</span><span data-i18n="qa.a5">Vorbeikommen und im offenen Bereich abhängen kostet nichts. Wenn ein Workshop oder Ausflug etwas kostet, sagen wir dir das vorher.</span></p></details></li>
+          <li class="qa-item"><details><summary class="qa-q"><span class="qa-badge" aria-hidden="true">Q</span><span data-i18n="qa.q6">Kann ich alleine kommen?</span></summary><p class="qa-a"><span class="qa-badge" aria-hidden="true">A</span><span data-i18n="qa.a6">Klar! Viele kommen beim ersten Mal alleine. Sag einfach dem Team Hallo – wir stellen dich allen vor.</span></p></details></li>
+          <li class="qa-item"><details><summary class="qa-q"><span class="qa-badge" aria-hidden="true">Q</span><span data-i18n="qa.q7">Kann ich meine Freund*innen mitbringen?</span></summary><p class="qa-a"><span class="qa-badge" aria-hidden="true">A</span><span data-i18n="qa.a7">Ja, bring sie mit! Je mehr, desto besser.</span></p></details></li>
+          <li class="qa-item"><details><summary class="qa-q"><span class="qa-badge" aria-hidden="true">Q</span><span data-i18n="qa.q8">Muss ich etwas mitbringen?</span></summary><p class="qa-a"><span class="qa-badge" aria-hidden="true">A</span><span data-i18n="qa.a8">Nein. Für die Tanzworkshops sind bequeme Kleidung und saubere Schuhe gut.</span></p></details></li>
+          <li class="qa-item"><details><summary class="qa-q"><span class="qa-badge" aria-hidden="true">Q</span><span data-i18n="qa.q9">Was kann ich im offenen Bereich machen?</span></summary><p class="qa-a"><span class="qa-badge" aria-hidden="true">A</span><span data-i18n="qa.a9">Mit Freund*innen abhängen, Kicker spielen, kochen, basteln oder einfach chillen – worauf du Lust hast.</span></p></details></li>
+          <li class="qa-item"><details><summary class="qa-q"><span class="qa-badge" aria-hidden="true">Q</span><span data-i18n="qa.q10">Kann ich einen eigenen Workshop oder ein Projekt vorschlagen?</span></summary><p class="qa-a"><span class="qa-badge" aria-hidden="true">A</span><span data-i18n="qa.a10">Ja! Wenn du eine Idee für einen Workshop, ein Event oder ein Projekt hast, sprich uns an. Die OT lebt von euren Ideen.</span></p></details></li>
+          <li class="qa-item"><details><summary class="qa-q"><span class="qa-badge" aria-hidden="true">Q</span><span data-i18n="qa.q11">Wer macht die OT?</span></summary><p class="qa-a"><span class="qa-badge" aria-hidden="true">A</span><span data-i18n="qa.a11">Die OT wird von Erika Knauer und Johannes Rix geleitet – gemeinsam mit vielen ehrenamtlichen Teamer*innen. Träger ist die Evangelische Kirchengemeinde Köln-Nippes.</span></p></details></li>
+          <li class="qa-item"><details><summary class="qa-q"><span class="qa-badge" aria-hidden="true">Q</span><span data-i18n="qa.q12">Kann ich mithelfen oder mich engagieren?</span></summary><p class="qa-a"><span class="qa-badge" aria-hidden="true">A</span><span data-i18n="qa.a12">Wir freuen uns immer über Unterstützung – und bieten auch ein Freiwilliges Soziales Jahr (FSJ) in der OT an. Melde dich per E-Mail oder Telefon.</span></p></details></li>
+          <li class="qa-item"><details><summary class="qa-q"><span class="qa-badge" aria-hidden="true">Q</span><span data-i18n="qa.q13">Wo genau ist die OT?</span></summary><p class="qa-a"><span class="qa-badge" aria-hidden="true">A</span><span data-i18n="qa.a13">In der Werkstattstraße 7, 50733 Köln-Nippes. Die nächsten Haltestellen sind die S-Bahn Köln-Nippes und die KVB-Haltestellen Lohsestraße und Florastraße – von dort sind es jeweils etwa 10 Minuten zu Fuß.</span></p></details></li>
+          <li class="qa-item"><details><summary class="qa-q"><span class="qa-badge" aria-hidden="true">Q</span><span data-i18n="qa.q14">Gibt es ein Ferienprogramm?</span></summary><p class="qa-a"><span class="qa-badge" aria-hidden="true">A</span><span data-i18n="qa.a14">Ja! In den Schulferien gibt es ein vielfältiges Programm mit Ausflügen und Workshops. Termine und Anmeldung findest du auf Instagram @nippesot und auf unserer Linkseite.</span></p></details></li>
+          <li class="qa-item"><details><summary class="qa-q"><span class="qa-badge" aria-hidden="true">Q</span><span data-i18n="qa.q15">Gibt es auch Angebote für Erwachsene?</span></summary><p class="qa-a"><span class="qa-badge" aria-hidden="true">A</span><span data-i18n="qa.a15">Ja, für alle: die Fahrradwerkstatt Open Air (Do + Fr, 15–19 Uhr), die Fahrradwerkstatt WiN-Bike mit ehrenamtlichen Reparaturen (Di, 17–19 Uhr) und das Café International für Nachbar*innen, Geflüchtete und alle (So, 15–17 Uhr).</span></p></details></li>
+          <li class="qa-empty" data-qa-empty hidden data-i18n="qa.noResults">Keine passende Frage – frag uns einfach!</li>
+        </ol>
+        <a class="pill-button qa-ask" href="#contact" data-i18n="qa.ask">Deine Frage ist nicht dabei? Frag uns ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6c · Kontakt -->
+  <section class="about-pane" role="tabpanel" id="contact">
+    <div class="sub-head"><span class="eyebrow" data-i18n="about.contactLabel">Melde dich bei uns</span><h3 data-i18n="nav.contact">Kontakt</h3></div>
+    <div class="box box-pink contact-box">
+      <svg class="icon box-icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-stift"></use></svg>
+      <p data-i18n="about.emailNote">Schreib uns eine Nachricht über das Formular.</p>
+      <ul class="contact-direct">
+        <li><span data-i18n="contact.mail">E-Mail</span><a href="mailto:ot@ot-nippes.de">ot@ot-nippes.de</a></li>
+        <li><span data-i18n="contact.phone">Telefon</span><a href="tel:+49221733699">0221 – 73 36 99</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/nippesot/" target="_blank" rel="noopener noreferrer">@nippesot</a></li>
+      </ul>
+      <form class="contact-form" data-contact-form>
+        <div class="form-row">
+          <label><span data-i18n="form.name">Dein Name</span><input name="name" autocomplete="name" required></label>
+          <label><span data-i18n="form.email">Deine E-Mail-Adresse</span><input type="email" name="email" autocomplete="email" required></label>
+        </div>
+        <label><span data-i18n="form.message">Nachricht</span><textarea name="message" rows="6" required></textarea></label>
+        <button class="pill-button solid" type="submit" data-i18n="form.send">Nachricht senden</button>
+        <p class="form-status" data-form-status aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 6d · Anreise -->
+  <section class="about-pane" role="tabpanel" id="directions">
+    <div class="sub-head"><span class="eyebrow" data-i18n="home.findUs">So findest du uns</span><h3 data-i18n="nav.directions">Anreise</h3></div>
+    <div class="bento">
+      <div class="box box-pink location-box span-5">
+        <svg class="icon box-icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-ort"></use></svg>
+        <h4 class="location-name">OT Werkstattstraße</h4>
+        <img class="location-photo" src="assets/images/fotos/dsc05352.webp" alt="Das Haus der OT Werkstattstraße von außen mit dem Schriftzug „you got my Back“" data-alt-en="The OT Werkstattstraße building from outside with the mural “you got my Back”" loading="lazy" width="1600" height="1067">
+        <p>Werkstattstraße 7<br>50733 Köln-Nippes</p>
+        <h4 data-i18n="home.openingHours">Öffnungszeiten</h4>
+        <p data-i18n="home.hoursNote">Dienstag–Freitag 15–20 Uhr<br>Samstag 14–19 Uhr<br><small>Offener Bereich ab 8 Jahren · Montag geschlossen</small></p>
+        <h4 data-i18n="directions.transit">Mit Bus &amp; Bahn</h4>
+        <p data-i18n="directions.transitText">S-Bahn Köln-Nippes oder KVB-Haltestellen Lohsestraße und Florastraße – von dort jeweils etwa 10 Minuten zu Fuß.</p>
+        <a class="pill-button solid" href="https://www.google.com/maps/search/?api=1&query=OT+Werkstattstra%C3%9Fe%2C+Werkstattstra%C3%9Fe+7%2C+K%C3%B6ln" target="_blank" rel="noopener noreferrer" data-i18n="home.directions">Route in Google Maps ↗</a>
+      </div>
+      <div class="box map-box span-7">
+        <!-- Karte wird erst nach Klick geladen (Datenschutz) -->
+        <div class="map-consent" data-map-consent>
+          <p data-i18n="map.notice">Die Karte wird von Google bereitgestellt. Erst wenn du sie lädst, werden Daten an Google übertragen.</p>
+          <button type="button" class="pill-button solid" data-map-load data-src="https://www.google.com/maps?q=OT%20Werkstattstra%C3%9Fe%2C%20Werkstattstra%C3%9Fe%207%2C%20K%C3%B6ln&amp;output=embed" data-i18n="map.load">Karte laden</button>
+        </div>
+      </div>
+    </div>
+  </section>
+    </div>
+    </div>
+  </div>
+
+  <!-- 6 · Sponsoren -->
+  <section class="section" id="sponsors" aria-labelledby="sponsors-heading">
+    <div class="box box-pink sponsors-box">
+      <svg class="icon box-icon sponsors-icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-herz"></use></svg>
+      <span class="eyebrow" data-i18n="thanks.subtitle">Dass ihr es möglich macht.</span>
+      <h2 id="sponsors-heading" data-i18n="thanks.title">Partner &amp; Sponsoren</h2>
+      <p data-i18n="thanks.intro">Wir bedanken uns bei allen, die unsere Arbeit unterstützen und möglich machen.</p>
+      <!-- Logo hinzufügen: Datei in assets/images/sponsors/ legen und im Eintrag <img data-logo="dateiname.png" alt="Name"> vor den Namen setzen. Ohne Logo wird der Name als Schriftzug gezeigt. -->
+      <ul class="sponsor-list">
+        <li class="sponsor"><a href="https://www.lutherkirche-nippes.de/einrichtungen/ot-werkstattstrasse/" target="_blank" rel="noopener noreferrer"><img data-logo="lutherkirche-nippes.png" alt="Lutherkirche Nippes – Evangelische Kirchengemeinde Köln-Nippes"><span>Ev. Kirchengemeinde Köln-Nippes</span></a></li>
+        <li class="sponsor"><a href="https://www.ev-angel-isch.de/" target="_blank" rel="noopener noreferrer"><img data-logo="ev-angel-isch.png" alt="ev-angel-isch"><span>ev-angel-isch</span></a></li>
+        <li class="sponsor"><a href="https://www.radlager.de/" target="_blank" rel="noopener noreferrer"><img data-logo="radlager.jpg" alt="Radlager Nippes"><span>Radlager</span></a></li>
+        <li class="sponsor"><a href="https://www.willkommen-in-nippes.de/" target="_blank" rel="noopener noreferrer"><img data-logo="willkommen-in-nippes.jpg" alt="Willkommen in Nippes"><span>Willkommen in Nippes</span></a></li>
+        <li class="sponsor"><img data-logo="hiphop-projekt-nippes.png" alt="HipHop-Projekt Nippes"><span>HipHop-Projekt Nippes</span></li>
+        <li class="sponsor"><img data-logo="agot-nrw.png" alt="AGOT – Arbeitsgemeinschaft Offene Türen NRW"><span>AGOT Köln</span></li>
+        <li class="sponsor"><img data-logo="stadt-koeln.png" alt="Stadt Köln"><span>Stadt Köln</span></li>
+        <li class="sponsor"><img data-logo="rheinenergie-stiftungen.png" alt="RheinEnergie Stiftungen"><span>RheinEnergie Stiftung</span></li>
+        <li class="sponsor"><img data-logo="supreme-agency.png" alt="Supreme Agency"><span>Supreme Agency</span></li>
+        <li class="sponsor"><img data-logo="ebs-trocknungsservice.png" alt="EBS Trocknungsservice GmbH"><span>EBS Trocknungsservice</span></li>
+        <li class="sponsor sponsor-empty"><a href="#contact"><span data-i18n="thanks.yourLogo">Dein Logo hier</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <a class="footer-brand" href="#home" aria-label="OT Werkstattstraße"><img src="assets/images/ot-logo.jpg" alt=""></a>
+  <div class="footer-details"><strong>OT Werkstattstraße</strong><span>Werkstattstraße 7, 50733 Köln-Nippes</span><a href="#contact" data-i18n="nav.contact">Kontakt</a><a href="https://www.instagram.com/nippesot/" target="_blank" rel="noopener noreferrer">Instagram @nippesot</a><a href="impressum.html">Impressum</a><a href="datenschutz.html" data-i18n="footer.privacy">Datenschutz</a></div>
+</footer>
+</body>
+</html>
